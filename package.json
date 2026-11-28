@@ -1,0 +1,21 @@
+{
+  "name": "pax-app",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Self-hosted PAX web app: control a PAX 3 or PAX Era over Web Bluetooth.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "test:smoke": "node scripts/smoke.js",
+    "fetch-media": "node scripts/fetch-media.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.161.0"
+  }
+}

@@ -1,0 +1,30 @@
+/*
+ * Layout patches for the self-hosted build.
+ *
+ * Hides navigation to features that needed PAX's servers (Explore, Account,
+ * FAQ) and the end-of-life banner. Selectors key off `data-testid`
+ * attributes, which are part of the app's source. They don't use the
+ * styled-components class names, which are hashes that change between builds.
+ * `:has()` works in Chrome/Edge 105+ and in Safari-based iOS browsers on iOS 15.4+.
+ */
+
+/* Desktop: top header with the DEVICE / EXPLORE / ACCOUNT / FAQ links. */
+#root > div > div:has([data-testid="support-nav-link"]) {
+  display: none !important;
+}
+
+/* Mobile: hamburger menu (same links). Keep its space so the logo stays centred. */
+button:has(> [data-testid="pax-nav-hamburger"]) {
+  visibility: hidden !important;
+}
+
+/* Mobile: bottom tab bar (Explore / Device / Account). */
+nav:has(> [data-testid="explore-nav-link"]) {
+  display: none !important;
+}
+
+/* "The PAX APP will be reaching the end of its life…" banner and its wrapper,
+   which otherwise leaves an empty strip behind. */
+main > div:has(> [data-testid="eol-banner"]) {
+  display: none !important;
+}
