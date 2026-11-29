@@ -3,9 +3,13 @@
 // Loaded as a classic (blocking) script in <head>, so everything here is in
 // place before the deferred React bundle runs.
 //
+// 0. Base path: work out where the site is hosted (`/` on Cloudflare,
+//    `/pax-app/` on GitHub Pages) and tell the bundle. The bundle was patched
+//    to read window.__PAX_BASE__ (for loading images and code) and
+//    window.__PAX_BASENAME__ (for its router).
 // 1. Telemetry: stub out requests to Bugsnag / Google Tag Manager / Google
-//    Analytics. The Content-Security-Policy in `_headers` already blocks them;
-//    the stubs stop the bundle from logging CSP errors and retrying.
+//    Analytics. The Content-Security-Policy already blocks them; the stubs
+//    stop the bundle from logging CSP errors and retrying.
 // 2. Consent modal: the app won't render until the "share usage data?" modal
 //    is answered, so decline it automatically.
 // 3. Missing images: swap in a photo of the same device family.
@@ -13,6 +17,13 @@
 
 (() => {
   'use strict';
+
+  // ---- 0. Base path -------------------------------------------------------
+
+  // This script lives at the site root, so its own URL tells us the base.
+  const BASE = new URL('.', document.currentScript.src).pathname; // "/" or "/pax-app/"
+  window.__PAX_BASE__ = BASE;
+  window.__PAX_BASENAME__ = BASE.replace(/\/$/, ''); // "" or "/pax-app"
 
   // ---- 1. Telemetry -------------------------------------------------------
 
@@ -86,9 +97,9 @@
   // (run `npm run fetch-media` to try to recover them). Rather than show
   // broken images, fall back to a photo of the same product family.
   const IMAGE_FALLBACKS = [
-    [/\/static\/media\/(pax3|PAX3)/, '/static/media/pax3_5_burgundy.df4354684708a5a055c3.png'],
-    [/\/static\/media\/(EraPro|era-pro|pax-era-pro)/i, '/static/media/erapro.e9ced21cef58370b9789.png'],
-    [/\/static\/media\/(era|pax-era)/i, '/static/media/Era.2d5f76ef8e41682d9d03.png'],
+    [/\/static\/media\/(pax3|PAX3)/, 'pax3_5_burgundy.df4354684708a5a055c3.png'],
+    [/\/static\/media\/(EraPro|era-pro|pax-era-pro)/i, 'erapro.e9ced21cef58370b9789.png'],
+    [/\/static\/media\/(era|pax-era)/i, 'Era.2d5f76ef8e41682d9d03.png'],
   ];
 
   // `error` doesn't bubble, so listen in the capture phase.
@@ -100,7 +111,7 @@
       const match = IMAGE_FALLBACKS.find(([pattern]) => pattern.test(img.src));
       if (!match) return;
       img.dataset.paxFallback = 'true'; // Never retry, so a missing fallback can't loop.
-      img.src = match[1];
+      img.src = `${BASE}static/media/${match[1]}`;
     },
     true,
   );

@@ -3,6 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <!-- Only talk to this site. Blocks the bundle's built-in telemetry (Bugsnag,
+         Google Tag Manager, Google Maps) in the browser, on any host. The bundle
+         also tries to inject Google Tag Manager as an inline <script>; the
+         console error that causes is expected. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#000000" />
     <meta name="description" content="Control your PAX 3 or PAX Era over Bluetooth." />
     <title>PAX Control</title>
@@ -11,8 +20,9 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/static/css/main.fa6451f6.css" />
     <link rel="stylesheet" href="/patches.css" />
-    <!-- Must run before the app bundle: see the comments in patches.js. -->
+    <!-- Both must run before the app bundle; see the comments in each file. -->
     <script src="/patches.js"></script>
+    <script src="/offline-api.js"></script>
     <script defer src="/static/js/main.54fae5f0.js"></script>
   </head>
   <body>

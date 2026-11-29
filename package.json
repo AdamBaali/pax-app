@@ -2,13 +2,14 @@
   "name": "pax-app",
   "version": "2.0.0",
   "private": true,
-  "description": "Self-hosted PAX web app: control a PAX 3 or PAX Era over Web Bluetooth.",
+  "description": "Self-hosted PAX web app: control a PAX 3 or PAX Era over Web Bluetooth. Fully static; runs on GitHub Pages or Cloudflare.",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "dev": "node scripts/dev-server.js",
+    "build": "node scripts/build.js",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy",
     "test": "node --test",

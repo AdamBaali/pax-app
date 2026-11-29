@@ -31,8 +31,15 @@ jobs:
           npm install --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
 
-      - name: Browser smoke test
+      - name: Smoke test (served from /)
         run: |
           npm run dev &
           for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8443/device && break; sleep 1; done
           npm run test:smoke
+
+      - name: Smoke test (GitHub Pages build, served from /pax-app/)
+        run: |
+          node scripts/build.js --base /pax-app/ --out _site
+          PORT=8444 node scripts/dev-server.js --dir _site --base /pax-app/ &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8444/pax-app/device && break; sleep 1; done
+          npm run test:smoke -- http://localhost:8444/pax-app

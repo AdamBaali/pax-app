@@ -39,7 +39,7 @@ async function referencedMedia() {
   const names = new Set();
   for (const file of BUNDLES) {
     const text = await fs.readFile(path.join(ROOT, file), 'utf8');
-    for (const [, name] of text.matchAll(/static\/media\/([^"')\s]+)/g)) names.add(name);
+    for (const [, name] of text.matchAll(/(?:static\/|\.\.\/)media\/([^"')\s]+)/g)) names.add(decodeURIComponent(name));
   }
   return [...names].sort();
 }
