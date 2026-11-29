@@ -36,11 +36,11 @@ which needs HTTPS (or `localhost`).
 ## Put it online with GitHub Pages (free, works from a phone)
 
 The workflow in `.github/workflows/pages.yml` publishes the site on every push
-to `main`. One-time setup, all in the GitHub website:
+to `master`. One-time setup, all in the GitHub website:
 
 1. If this repo is a fork, open the **Actions** tab and enable workflows.
 2. **Settings → Pages → Build and deployment → Source:** choose **GitHub Actions**.
-3. Merge into `main` (or run **Actions → Deploy to GitHub Pages → Run workflow**).
+3. Merge into `master` (or run **Actions → Deploy to GitHub Pages → Run workflow**).
 
 The site is then at `https://<your-username>.github.io/pax-app/device`.
 
