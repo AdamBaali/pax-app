@@ -1,0 +1,14 @@
+// Cloudflare config (optional: the site also deploys to GitHub Pages).
+// The site is fully static, so this only serves public/. Deploy with
+// `npx wrangler deploy`, or connect the repo in the Cloudflare dashboard
+// (Workers & Pages → Create → Import a repository). See README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pax-app",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public",
+    // Client-side routes such as /device/pax-3 fall back to index.html.
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,5 +1,8 @@
-.playwright-mcp/
-pax-initial.png
-pax-v2.png
 node_modules/
+.wrangler/
+.dev.vars
 *.log
+*.pem
+test-results/
+dist/
+_site/

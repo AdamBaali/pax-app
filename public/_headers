@@ -1,0 +1,12 @@
+# Extra response headers for hosts that support this file (Cloudflare).
+# The Content-Security-Policy itself is in index.html so it applies on every
+# host, GitHub Pages included; frame-ancestors only works as a header.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Webpack output is content-hashed, so it can be cached forever.
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
